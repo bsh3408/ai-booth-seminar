@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 작품 구경 세미나</title>
+<meta name="claude:search" content="부스형 AI 세미나의 교실 모습을 그린 스케치 한 장. 큰 교실에 테이블과 노트북이 놓여 있고 선생님들이 돌아다니며 작품을 구경한다. 테이블을 누르면 그 부스에서 볼 것과 물어볼 것이 나온다. 노란 바탕의 손그림풍 교실 배치도, 행사 구상도.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Dodum&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffd84f;color:#26221c;color-scheme:light;font:17px/1.6 'Gowun Dodum','Malgun Gothic',sans-serif;word-break:keep-all;overflow-x:clip}
+main{max-width:1200px;margin:auto;padding:28px 16px 48px}
+h1,h2,svg text{font-family:Gaegu,'Malgun Gothic',sans-serif;font-weight:700}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 8px}
+h2{font-size:30px;line-height:1.15;margin:0}
+p{margin:0}
+.scroll{overflow-x:auto;margin:8px -16px 0;padding:0 16px}
+svg{display:block;width:100%;min-width:720px}
+.b{cursor:pointer;outline:none}
+.b .top{fill:#fff}.b:hover .top,.b:focus-visible .top{fill:#ffe9a0}.b.on .top{fill:#ff8a66}
+#note{background:#fff;border:3px solid #26221c;border-radius:14px 20px 12px 22px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr);gap:8px 28px;min-height:120px}
+#note b{display:block;color:#b63a17}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.how p{margin-top:4px}
+small{display:block;font-size:14px;margin-top:28px}
+#list{display:none}.tag{display:none}
+@media(max-width:640px){
+main{padding-top:22px}.scroll{margin:4px -12px 0;padding:0}svg{min-width:0}
+.say,.lab{display:none}.tag{display:inline}
+#note{display:none}.how{grid-template-columns:minmax(0,1fr);gap:18px}
+#list{display:grid;gap:12px;margin-top:12px}
+#list section{background:#fff;border:3px solid #26221c;border-radius:14px 20px 12px 22px;padding:14px 18px;scroll-margin:12px}
+#list section.on{background:#ffe3d8}
+#list b{color:#b63a17;margin-right:8px}#list p{margin-top:4px}
+#list q{display:block;font:700 21px/1.3 Gaegu,sans-serif;margin-top:8px}
+}
+</style></head><body><main>
+<h1>AI로 만든 거 구경하는 날</h1>
+<p>강의 없이 테이블만 깔아 두고, 돌아다니면서 보고 물어봅니다. 테이블을 눌러 보세요.</p>
+<div class="scroll"><svg id="room" viewBox="60 20 1060 760" role="group" aria-label="테이블 여섯 개에 노트북을 놓고 선생님들이 둘러보는 큰 교실"></svg></div>
+<div id="note" aria-live="polite"></div>
+<div id="list"></div>
+<div class="how">
+<div><h2>구경하기</h2><p>끌리는 테이블부터 갑니다. 순서도 정해진 자리도 없습니다.</p></div>
+<div><h2>직접 눌러 보기</h2><p>링크만 받고 안 켜 보던 서비스를 그 자리에서 써 봅니다.</p></div>
+<div><h2>시행착오 듣기</h2><p>어떤 아이디어였고 어디에서 막혔는지 만든 분께 바로 듣습니다.</p></div>
+</div>
+<small>부스 구성과 대화는 상상해서 넣은 예시입니다.</small>
+</main>
+<script>{
+const B=[
+ ['메신저 연동','메신저와 AI가 실제로 연결되어 움직이는 화면','어떤 방식으로 연동했는지, 어디에서 막혔는지','세 번 갈아엎었어요'],
+ ['슉쇽','단톡방에 올라왔던 서비스를 노트북으로 바로 써 보기','처음 아이디어와 만들면서 바뀐 점','저도 써 볼래요'],
+ ['수업용 게임','학생들이 수업 시간에 하는 게임을 한 판 해 보기','학생 반응과 다시 고친 부분'],
+ ['업무 자동화','반복되는 서류 작업을 AI로 줄인 과정','처음에 잘 안 됐던 것과 해결한 방법','어디에서 막혔어요?'],
+ ['수업 자료','AI로 만든 활동지와 그림, 영상','원하는 결과가 나올 때까지 고친 과정'],
+ ['여기 비었어요','자랑하고 싶은 작품이 있는 선생님 자리','노트북 한 대만 들고 오시면 됩니다','저도 하나 들고 올까요?']];
+const P=(x,y,z=0)=>[540+(x-y)*44,240+(x+y)*24-z];
+const poly=(a,f,c='')=>`<polygon class="${c}" points="${a.map(p=>P(...p).join()).join(' ')}" fill="${f}"/>`;
+const wallTx=(x,y,z,t,s,f)=>{const[a,b]=P(x,y,z);return `<text transform="matrix(.878 .479 0 1 ${a} ${b})" font-size="${s}" fill="${f}" stroke="none">${t}</text>`};
+const man=(x,y,c,h)=>{const[a,b]=P(x,y);return `<ellipse cx="${a+5}" cy="${b}" rx="21" ry="8" fill="#26221c" opacity=".16" stroke="none"/><path d="M${a-15} ${b}q-3 -46 15 -47q18 1 15 47q-15 6 -30 0z" fill="${c}"/><circle cx="${a}" cy="${b-58}" r="14" fill="#ffe3c8"/><path d="M${a-14} ${b-58}q-1 -18 14 -18q16 0 14 18q-${h?6:14} -9 -28 0z" fill="${h?'#5b3a29':'#26221c'}"/>`};
+const say=(x,y,z,t,dx=0)=>{const[a,b]=P(x,y,z),w=t.length*15+26;return `<g class="say" pointer-events="none"><path d="M${a-6} ${b-2}l4 15l11 -15z" fill="#fff"/><rect x="${a-w/2+dx}" y="${b-36}" width="${w}" height="36" rx="16" fill="#fff"/><path d="M${a-4} ${b-1.5}h7" stroke="#fff" stroke-width="5"/><text x="${a+dx}" y="${b-11}" text-anchor="middle" font-size="20" fill="#26221c" stroke="none">${t}</text></g>`};
+let s=poly([[0,0],[12,0],[12,10],[0,10]],'#fff4d2')+poly([[0,0],[12,0],[12,0,190],[0,0,190]],'#bfe3ea')+poly([[0,0],[0,10],[0,10,190],[0,0,190]],'#a5d3dd');
+for(const y of [1,4,7])s+=poly([[0,y],[0,y+2],[0,y+2],[0,y]].map((p,i)=>[...p,i<2?70:155]),'#fff')+poly([[0,y+1,70],[0,y+1,155]],'none');
+s+=poly([[2,0,62],[10,0,62],[10,0,165],[2,0,165]],'#2d6b50')+wallTx(2.7,0,118,'이거 어떻게 만드셨어요?',34,'#fff')+wallTx(2.7,0,82,'편하게 구경하고 물어보세요',22,'#ffe27a');
+const C=['#ff8a66','#4d8fd1','#fff','#7a5ab8','#f2b91d','#3f9f86'];
+let tags='';const X=[1.4,5.1,8.8],Y=[2.1,6.5],w=2.4,d=1.1,h=42;
+B.forEach((b,i)=>{const x=X[i%3],y=Y[i/3|0],e=i==5;
+ let g=(e?'':man(x+1.5,y-.55,C[i],i%2))+poly([[x,y+d],[x+w,y+d],[x+w,y+d,h],[x,y+d,h]],e?'#fff4d2':'#fff')+poly([[x+w,y],[x+w,y+d],[x+w,y+d,h],[x+w,y,h]],'#e2d6b4')+poly([[x,y,h],[x+w,y,h],[x+w,y+d,h],[x,y+d,h]],'#fff','top');
+ if(!e)g+=poly([[x+.7,y+.45,h+2],[x+1.7,y+.45,h+2],[x+1.7,y+.95,h+2],[x+.7,y+.95,h+2]],'#cfd4d8')+poly([[x+.7,y+.45,h+2],[x+1.7,y+.45,h+2],[x+1.7,y+.3,h+36],[x+.7,y+.3,h+36]],'#26343d')+poly([[x+.8,y+.44,h+8],[x+1.6,y+.44,h+8],[x+1.6,y+.32,h+31],[x+.8,y+.32,h+31]],C[(i+1)%6]);
+ g+=`<g class="lab">${wallTx(x+.16,y+d,13,b[0],20,'#26221c')}</g>`;const[tx,ty]=P(x+1.2,y+d,0),tw=b[0].length*30+24;tags+=`<g class="tag" pointer-events="none"><rect x="${tx-tw/2}" y="${ty-36}" width="${tw}" height="48" rx="14" fill="#fff"/><text x="${tx}" y="${ty}" text-anchor="middle" font-size="38" fill="#26221c" stroke="none">${b[0]}</text></g>`;
+ if(!e)g+=man(x+.1,y+2,C[(i+2)%6],i%3==0);
+ if(i%2==0||e)g+=man(x+w+.55,y+.8,C[(i+3)%6],1);
+ if(i==1||i==4)g+=man(x-.9,y+2.6,C[(i+4)%6],0);
+ s+=`<g class="b" tabindex="0" role="button" aria-label="${b[0]} 부스" data-i="${i}">${g}</g>`});
+s+=say(2.9,1.55,82,'세 번 갈아엎었어요',-50)+say(1.5,4.1,82,'저도 써 볼래요',-60)+say(1.5,8.5,82,'어디에서 막혔어요?')+say(11.75,7.3,82,'저도 하나 들고 올까요?',60);
+s+=tags;
+room.innerHTML=`<g stroke="#26221c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${s}</g>`;
+const ask=i=>i==5?['누구 자리','준비물']:['볼 것','물어볼 것'];
+const list=document.getElementById('list');
+list.innerHTML=B.map((b,i)=>`<section><h2>${b[0]}</h2><p><b>${ask(i)[0]}</b>${b[1]}</p><p><b>${ask(i)[1]}</b>${b[2]}</p>${b[3]?`<q>${b[3]}</q>`:''}</section>`).join('');
+const all=[...room.querySelectorAll('.b')];
+const pick=i=>{all.forEach((g,j)=>g.classList.toggle('on',i==j));[...list.children].forEach((c,j)=>c.classList.toggle('on',i==j));const b=B[i];note.innerHTML=`<h2>${b[0]}</h2><p><b>${ask(i)[0]}</b>${b[1]}</p><p><b>${ask(i)[1]}</b>${b[2]}</p>`};
+const note=document.getElementById('note');
+all.forEach((g,i)=>{g.onclick=()=>{pick(i);if(innerWidth<=640)list.children[i].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(i)}}});
+pick(0);
+}</script></body></html>
